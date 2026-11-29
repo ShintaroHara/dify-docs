@@ -62,6 +62,18 @@ Docker Compose は、3 種類のファイルから Dify の設定を読み込み
   </Step>
 </Steps>
 
+### サービス
+
+デフォルトの `COMPOSE_PROFILES` では、Docker Compose は常時稼働する 15 のサービスを起動します。1 つ目の図は、どのサービスがどのサービスを呼び出すかを示します。2 つ目の図は、Web アプリから実行したワークフローの流れです。API が実行をキューに入れ、ワーカーが実行します。
+
+<Frame caption="デフォルトの Docker Compose 構成のサービス">
+  ![デフォルトの Docker Compose 構成のサービス](/images/self-host/docker-compose-services.png)
+</Frame>
+
+<Frame caption="Web アプリからのワークフローの実行">
+  ![Web アプリからのワークフローの実行](/images/self-host/docker-compose-workflow-run.png)
+</Frame>
+
 ### 優先順位
 
 同じ変数が複数の場所で設定されている場合、サービスがどの値を使うかは、そのサービスが `docker/.env` を読み込むかどうかで決まります：

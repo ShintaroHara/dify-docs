@@ -60,6 +60,18 @@ When you run Dify from source code, set the variables in `api/.env`, `web/.env.l
   </Step>
 </Steps>
 
+### Services
+
+With the default `COMPOSE_PROFILES`, Docker Compose starts 15 long-running services. The first diagram shows which services call which. The second shows a workflow run from a web app: the API queues the run, and a worker executes it.
+
+<Frame caption="Services in the Default Docker Compose Deployment">
+  ![Services in the Default Docker Compose Deployment](/images/self-host/docker-compose-services.png)
+</Frame>
+
+<Frame caption="Running a Workflow from a Web App">
+  ![Running a Workflow from a Web App](/images/self-host/docker-compose-workflow-run.png)
+</Frame>
+
 ### Precedence
 
 When a variable is set in more than one place, which value a service uses depends on whether the service loads `docker/.env`:

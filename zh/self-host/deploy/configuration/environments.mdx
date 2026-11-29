@@ -62,6 +62,18 @@ Docker Compose 从三类文件中读取 Dify 的设置。
   </Step>
 </Steps>
 
+### 服务
+
+使用默认的 `COMPOSE_PROFILES` 时，Docker Compose 会启动 15 个常驻服务。第一张图展示各服务之间的调用关系。第二张图展示从 Web 应用运行工作流的过程：API 将运行任务放入队列，由 Worker 执行。
+
+<Frame caption="默认 Docker Compose 部署中的服务">
+  ![默认 Docker Compose 部署中的服务](/images/self-host/docker-compose-services.png)
+</Frame>
+
+<Frame caption="从 Web 应用运行工作流">
+  ![从 Web 应用运行工作流](/images/self-host/docker-compose-workflow-run.png)
+</Frame>
+
 ### 优先级
 
 同一变量在多处设置时，服务最终使用哪个值，取决于该服务是否加载 `docker/.env`：
